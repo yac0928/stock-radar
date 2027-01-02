@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="description" content="台股期貨族群週期：每日整理族群走到哪一段，以及有股票期貨的個股。僅供研究參考，不構成投資建議。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期貨族群週期</title><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light;--ink:#172923;--muted:#526461;--page:#f3f4ee;--paper:#fff;--line:#dce4dd;--accent:#0b6249;
+--up:#a83a2a;--down:#0d6958;--amber:#8a5a14;--stage-up:#a83a2a;--stage-start:#c27a2c;--stage-pullback:#7b6f63;--stage-down:#0d6958;
+font:16px/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body{margin:0;background:var(--page)}a{color:var(--accent);text-underline-offset:.2em}
+.top{background:#183a30;color:#fff;padding:18px max(16px,calc((100% - 1100px)/2)) 14px}
+.top h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px}.top nav{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.top nav a{color:#d2e5d9;padding:3px 12px;border:1px solid #4f7a69;border-radius:999px;text-decoration:none;font-size:.92rem}
+.top nav a[aria-current]{background:#fff;color:#183a30;border-color:#fff;font-weight:700}
+.top dl{display:flex;gap:6px 28px;flex-wrap:wrap;margin:0}.top dt{color:#d2e5d9;font-size:.82rem}.top dd{margin:0;font-variant-numeric:tabular-nums}
+main,footer{max-width:1100px;margin:auto;padding:16px}
+h2,h3,p{margin:0}small,.muted{color:var(--muted);font-size:.88rem}
+.read{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.read ul{margin:6px 0 0;padding-left:1.2em}.read li{margin:3px 0}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.summary a{display:block;background:var(--paper);border:1px solid var(--line);border-top:4px solid;border-radius:9px;padding:8px 12px;color:var(--ink);text-decoration:none}
+.summary a.s-up{border-top-color:var(--stage-up)}.summary a.s-start{border-top-color:var(--stage-start)}.summary a.s-pullback{border-top-color:var(--stage-pullback)}.summary a.s-down{border-top-color:var(--stage-down)}
+.summary strong{display:block;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}.summary span{font-size:.9rem;color:var(--muted)}
+.stage{margin:0 0 24px}.stage h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:1.35rem;padding-left:10px;border-left:5px solid}
+.s-up h2{border-color:var(--stage-up)}.s-start h2{border-color:var(--stage-start)}.s-pullback h2{border-color:var(--stage-pullback)}.s-down h2{border-color:var(--stage-down)}
+.hint{font-size:.95rem;font-weight:700}.s-up .hint{color:var(--stage-up)}.s-start .hint{color:var(--stage-start)}.s-pullback .hint{color:var(--stage-pullback)}.s-down .hint{color:var(--stage-down)}
+.count{font-size:.88rem;color:var(--muted);font-weight:400;margin-left:auto}
+.rule{margin:6px 0 2px}.odds{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.card h3{font-size:1.15rem}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.when{font-size:.9rem;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.metrics dt{font-size:.76rem;color:var(--muted)}.metrics dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child{text-align:left}
+thead th{font-size:.78rem;color:var(--muted);font-weight:400}
+tbody th{font-weight:600}tbody th small{font-weight:400}.cell-note{display:block;font-size:.75rem;font-weight:400;color:var(--muted)}
+.cell-note.low{color:var(--amber);font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.empty{color:var(--muted);padding:6px 0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700}details p,details ul{margin:8px 0 0}details li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.chips li{background:var(--page);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.88rem}
+.warn{border:1px solid #d7bc8b;background:#fff7e7;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:.9rem}
+footer{color:var(--muted);font-size:.88rem}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){th,td{padding:5px 3px}table{font-size:.86rem}.card{padding:10px}.metrics dd{font-size:.95rem}}
+</style></head>
+<body><header class="top">
+<h1>期貨族群週期</h1>
+<nav aria-label="頁面"><a href="index.html" aria-current="page">期貨週期</a><a href="radar.html">題材雷達</a></nav>
+<dl>
+<div><dt>行情日期</dt><dd>2026-12-31</dd></div>
+<div><dt>期貨成交量</dt><dd>2026-12-31</dd></div>
+<div><dt>2027-01-02 更新</dt><dd>週末休市</dd></div>
+</dl></header>
+<main>
+
+<section class="read" aria-label="怎麼看">
+<strong>怎麼看這一頁</strong>
+<ul>
+<li>族群分成起漲、主升、主升後回檔、走弱四段，每天收盤後重算。看的是近兩週族群有沒有持續比大盤強或弱，告訴你資金在哪裡。</li>
+<li><strong>這頁不預測明天。</strong>回測三年，每一段之後 1～3 天的漲跌都在四到五成之間，跟丟銅板差不多。主升的優勢要放到 2～4 週才看得出來。</li>
+<li>沒有「做空」清單：測過走弱、見頂回落、跌破均線等條件，之後都沒有穩定下跌，走弱的族群短線反而常反彈。</li>
+<li>每個族群下面只列有股票期貨的個股，附前一個交易日的期貨成交口數；兩種契約都低於 50 口標示量少。</li>
+</ul></section>
+<nav class="summary" aria-label="各階段族群數"><a class="s-up" href="#stage-up"><strong>4</strong><span>主升</span></a><a class="s-start" href="#stage-start"><strong>1</strong><span>起漲</span></a><a class="s-pullback" href="#stage-pullback"><strong>2</strong><span>主升後回檔</span></a><a class="s-down" href="#stage-down"><strong>0</strong><span>走弱</span></a></nav>
+<section class="stage s-up" id="stage-up" aria-labelledby="title-up">
+    <h2 id="title-up">主升<span class="hint">偏多・順勢</span><span class="count">4 個族群</span></h2>
+    <p class="rule">近 10 個交易日，族群平均比大盤多漲 10% 以上。</p>
+    <p class="odds">回測：之後 3 天上漲的比例 46%，跟丟銅板差不多；20 天上漲 58%，中位數 +3.4%（盤整族群 +0.1%）。2024/1–2025/6 這個訊號沒有用（20 天上漲 41%），2025/7–2026/12 才明顯（61%）。</p>
+    <div class="cards"><article class="card s-up">
+    <header><h3><a href="radar.html#network">網通設備</a></h3>
+      <p class="when">主升第 8 天（12/21 起）・這波從 11/26 開始，第 25 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+19.8%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+2.8%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="">在高點</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">智邦<small class="cell-note">2345</small></th>
+    <td class="num up">+9.97%</td>
+    <td class="num up">+22.5%</td>
+    <td class="num">350<small class="cell-note">小型 4,854</small></td>
+  </tr><tr>
+    <th scope="row">中磊<small class="cell-note">5388</small></th>
+    <td class="num up">+6.67%</td>
+    <td class="num up">+14.7%</td>
+    <td class="num">2,984</td>
+  </tr><tr>
+    <th scope="row">立端<small class="cell-note">6245</small></th>
+    <td class="num up">+0.30%</td>
+    <td class="num up">+4.0%</td>
+    <td class="num">2,587</td>
+  </tr><tr>
+    <th scope="row">明泰<small class="cell-note">3380</small></th>
+    <td class="num up">+3.90%</td>
+    <td class="num up">+3.0%</td>
+    <td class="num">130</td>
+  </tr><tr>
+    <th scope="row">友訊<small class="cell-note">2332</small></th>
+    <td class="num up">+0.75%</td>
+    <td class="num down">-0.4%</td>
+    <td class="num">275</td>
+  </tr><tr>
+    <th scope="row">啟碁<small class="cell-note">6285</small></th>
+    <td class="num up">+6.08%</td>
+    <td class="num down">-0.8%</td>
+    <td class="num">6,548</td>
+  </tr><tr>
+    <th scope="row">兆赫<small class="cell-note">2485</small></th>
+    <td class="num down">-0.75%</td>
+    <td class="num down">-16.2%</td>
+    <td class="num">203</td>
+  </tr></tbody></table></div>
+  </article><article class="card s-up">
+    <header><h3><a href="radar.html#chain-6000">機器人與自動化</a></h3>
+      <p class="when">主升第 4 天（12/28 起）・這波從 11/26 開始，第 25 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+18.7%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+6.8%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="">在高點</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">上銀<small class="cell-note">2049</small></th>
+    <td class="num up">+2.72%</td>
+    <td class="num up">+1.7%</td>
+    <td class="num">1,812<small class="cell-note">小型 8,430</small></td>
+  </tr><tr>
+    <th scope="row">亞德客-KY<small class="cell-note">1590</small></th>
+    <td class="num up">+0.98%</td>
+    <td class="num down">-0.5%</td>
+    <td class="num">1<small class="cell-note low">量少</small></td>
+  </tr></tbody></table></div>
+  </article><article class="card s-up">
+    <header><h3><a href="radar.html#industrial-pc">工業電腦與邊緣運算</a></h3>
+      <p class="when">主升第 19 天（12/4 起）・這波從 12/3 開始，第 20 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+13.0%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+1.1%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="down">-0.3%</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">立端<small class="cell-note">6245</small></th>
+    <td class="num up">+0.30%</td>
+    <td class="num up">+4.0%</td>
+    <td class="num">2,587</td>
+  </tr><tr>
+    <th scope="row">樺漢<small class="cell-note">6414</small></th>
+    <td class="num up">+7.19%</td>
+    <td class="num up">+3.4%</td>
+    <td class="num">84</td>
+  </tr><tr>
+    <th scope="row">神基<small class="cell-note">3005</small></th>
+    <td class="num down">-0.79%</td>
+    <td class="num down">-1.3%</td>
+    <td class="num">173</td>
+  </tr><tr>
+    <th scope="row">研華<small class="cell-note">2395</small></th>
+    <td class="num down">-0.50%</td>
+    <td class="num down">-4.4%</td>
+    <td class="num">107</td>
+  </tr></tbody></table></div>
+  </article><article class="card s-up">
+    <header><h3><a href="radar.html#enterprise-software">資安與企業軟體</a></h3>
+      <p class="when">主升第 2 天（12/30 起）・這波從 10/22 開始，第 48 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+20.2%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+8.1%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="">在高點</dd></div>
+    </dl>
+    <p class="muted">這個族群 28 檔都沒有股票期貨，只能當作題材參考。</p>
+  </article></div>
+  </section><section class="stage s-start" id="stage-start" aria-labelledby="title-start">
+    <h2 id="title-start">起漲<span class="hint">留意・剛轉強</span><span class="count">1 個族群</span></h2>
+    <p class="rule">族群剛一起轉強，還沒到主升：當天平均比大盤多漲 3% 以上且多檔一起漲、成交放大，或近 5 天多漲 5% 以上且成交放大。之後 5 天內仍比大盤強就維持。</p>
+    <p class="odds">回測：之後 3 天上漲 46%；20 天上漲 56%，中位數 +1.8%，略好於盤整。多數起漲不會變成主升。</p>
+    <div class="cards"><article class="card s-start">
+    <header><h3><a href="radar.html#shipping">海運與運價</a></h3>
+      <p class="when">起漲第 2 天（12/30 起）</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+5.1%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+2.0%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="down">-0.1%</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">裕民<small class="cell-note">2606</small></th>
+    <td class="num up">+0.56%</td>
+    <td class="num up">+4.4%</td>
+    <td class="num">37<small class="cell-note low">量少</small></td>
+  </tr><tr>
+    <th scope="row">長榮<small class="cell-note">2603</small></th>
+    <td class="num up">+0.56%</td>
+    <td class="num up">+2.7%</td>
+    <td class="num">2,501</td>
+  </tr><tr>
+    <th scope="row">萬海<small class="cell-note">2615</small></th>
+    <td class="num down">-0.92%</td>
+    <td class="num up">+1.9%</td>
+    <td class="num">573</td>
+  </tr><tr>
+    <th scope="row">陽明<small class="cell-note">2609</small></th>
+    <td class="num up">+0.32%</td>
+    <td class="num up">+1.2%</td>
+    <td class="num">866</td>
+  </tr><tr>
+    <th scope="row">新興<small class="cell-note">2605</small></th>
+    <td class="num down">-1.07%</td>
+    <td class="num down">-1.4%</td>
+    <td class="num">40<small class="cell-note low">量少</small></td>
+  </tr></tbody></table></div>
+  </article></div>
+  </section><section class="stage s-pullback" id="stage-pullback" aria-labelledby="title-pullback">
+    <h2 id="title-pullback">主升後回檔<span class="hint">不追・方向不明</span><span class="count">2 個族群</span></h2>
+    <p class="rule">主升結束後的 15 個交易日。這段時間可能只是休息，也可能是結束，回測分不出來。</p>
+    <p class="odds">回測：之後漲跌各半（10 天上漲 51%），但 10 天內大漲或大跌 10% 以上的機率合計 35%，是盤整族群的 1.7 倍。</p>
+    <div class="cards"><article class="card s-pullback">
+    <header><h3><a href="radar.html#leo">低軌衛星</a></h3>
+      <p class="when">主升後回檔第 14 天（12/11 起）・這波從 11/27 開始，第 24 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+4.3%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="down">-0.1%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="down">-7.2%</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">光寶科<small class="cell-note">2301</small></th>
+    <td class="num up">+1.55%</td>
+    <td class="num up">+11.2%</td>
+    <td class="num">1,421</td>
+  </tr><tr>
+    <th scope="row">穩懋<small class="cell-note">3105</small></th>
+    <td class="num down">-0.71%</td>
+    <td class="num up">+5.4%</td>
+    <td class="num">4,425<small class="cell-note">小型 7,984</small></td>
+  </tr><tr>
+    <th scope="row">華通<small class="cell-note">2313</small></th>
+    <td class="num down">-1.61%</td>
+    <td class="num up">+4.1%</td>
+    <td class="num">3,013</td>
+  </tr><tr>
+    <th scope="row">同欣電<small class="cell-note">6271</small></th>
+    <td class="num up">+1.93%</td>
+    <td class="num up">+0.2%</td>
+    <td class="num">90</td>
+  </tr><tr>
+    <th scope="row">啟碁<small class="cell-note">6285</small></th>
+    <td class="num up">+6.08%</td>
+    <td class="num down">-0.8%</td>
+    <td class="num">6,548</td>
+  </tr><tr>
+    <th scope="row">兆赫<small class="cell-note">2485</small></th>
+    <td class="num down">-0.75%</td>
+    <td class="num down">-16.2%</td>
+    <td class="num">203</td>
+  </tr></tbody></table></div>
+  </article><article class="card s-pullback">
+    <header><h3><a href="radar.html#optical">光通訊與光模組</a></h3>
+      <p class="when">主升後回檔第 15 天（12/10 起）・這波從 12/3 開始，第 20 天</p></header>
+    <dl class="metrics">
+      <div><dt>近 10 天比大盤</dt><dd class="up">+1.7%</dd></div>
+      <div><dt>近 5 天比大盤</dt><dd class="up">+6.0%</dd></div>
+      <div><dt>離 20 天高點</dt><dd class="down">-12.4%</dd></div>
+    </dl>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">有期貨的股票</th><th scope="col">今天</th><th scope="col">5 天比大盤</th><th scope="col">期貨口數</th></tr></thead>
+      <tbody><tr>
+    <th scope="row">光聖<small class="cell-note">6442</small></th>
+    <td class="num down">-0.80%</td>
+    <td class="num up">+8.2%</td>
+    <td class="num">0<small class="cell-note">小型 64</small></td>
+  </tr><tr>
+    <th scope="row">華榮<small class="cell-note">1608・現股量小，未計入族群</small></th>
+    <td class="num up">+4.31%</td>
+    <td class="num up">+2.0%</td>
+    <td class="num">47<small class="cell-note low">量少</small></td>
+  </tr><tr>
+    <th scope="row">全新<small class="cell-note">2455</small></th>
+    <td class="num down">-2.83%</td>
+    <td class="num up">+0.3%</td>
+    <td class="num">803</td>
+  </tr><tr>
+    <th scope="row">聯亞<small class="cell-note">3081</small></th>
+    <td class="num down">-2.14%</td>
+    <td class="num down">-1.2%</td>
+    <td class="num">229</td>
+  </tr></tbody></table></div>
+  </article></div>
+  </section><section class="stage s-down" id="stage-down" aria-labelledby="title-down">
+    <h2 id="title-down">走弱<span class="hint">不追空・常反彈</span><span class="count">0 個族群</span></h2>
+    <p class="rule">近 10 個交易日，族群平均比大盤少漲 10% 以上，而且不在主升後的回檔期。</p>
+    <p class="odds">回測：之後 3 天反而有 59% 上漲；10 天內大跌、大漲 10% 以上的機率各約 28%、27%。樣本只有 65 個交易日。</p>
+    <p class="empty">目前沒有族群在這個階段。</p>
+  </section>
+<details><summary>盤整中的族群 · 15 個</summary>
+<ul class="chips"><li><a href="radar.html#ai-computing">AI 伺服器與機櫃</a> <small>+3.0%</small></li><li><a href="radar.html#ai-infrastructure">伺服器電源與散熱</a> <small>+1.0%</small></li><li><a href="radar.html#wafer-manufacturing">晶圓製造與矽晶圓</a> <small>+2.3%</small></li><li><a href="radar.html#ic-design">IC 設計與矽智財</a> <small>-1.3%</small></li><li><a href="radar.html#chip-packaging">半導體封裝測試</a> <small>-5.8%</small></li><li><a href="radar.html#chip-equipment">半導體設備與材料</a> <small>-5.2%</small></li><li><a href="radar.html#memory">記憶體與儲存</a> <small>-3.5%</small></li><li><a href="radar.html#pcb">PCB 與載板</a> <small>-6.9%</small></li><li><a href="radar.html#rf-gaas">射頻與化合物半導體</a> <small>-3.1%</small></li><li><a href="radar.html#passive-components">被動元件</a> <small>-5.3%</small></li><li><a href="radar.html#computers">PC 品牌與代工</a> <small>+0.1%</small></li><li><a href="radar.html#imaging-optics">面板與影像光學</a> <small>-0.3%</small></li><li><a href="radar.html#power-grid">重電與電網</a> <small>+4.4%</small></li><li><a href="radar.html#renewable-power">綠電與再生能源</a> <small>+1.8%</small></li><li><a href="radar.html#chain-q000">鋼鐵與鋼材</a> <small>-1.5%</small></li></ul>
+
+</details>
+<details><summary>不屬於任何族群的期貨股 · 115 檔</summary>
+<p class="muted">這些股票有期貨，但不在網站整理的族群裡，所以這頁不判斷它們的階段。</p>
+<ul class="chips"><li>台泥 <small>1101</small></li><li>大成 <small>1210</small></li><li>統一 <small>1216</small></li><li>台塑 <small>1301</small></li><li>國喬 <small>1312</small></li><li>中石化 <small>1314</small></li><li>東陽 <small>1319</small></li><li>台化 <small>1326</small></li><li>遠東新 <small>1402</small></li><li>南紡 <small>1440</small></li><li>儒鴻 <small>1476</small></li><li>聚陽 <small>1477</small></li><li>和大 <small>1536</small></li><li>中砂 <small>1560</small></li><li>精華 <small>1565</small></li><li>中纖 <small>1718</small></li><li>台肥 <small>1722</small></li><li>美時 <small>1795</small></li><li>正隆 <small>1904</small></li><li>華紙 <small>1905</small></li><li>永豐餘 <small>1907</small></li><li>榮成 <small>1909</small></li><li>正新 <small>2105</small></li><li>裕隆 <small>2201</small></li><li>為升 <small>2231</small></li><li>金寶 <small>2312</small></li><li>中環 <small>2323</small></li><li>聯強 <small>2347</small></li><li>佳世達 <small>2352</small></li><li>鴻準 <small>2354</small></li><li>群光 <small>2385</small></li><li>威盛 <small>2388</small></li><li>正崴 <small>2392</small></li><li>億光 <small>2393</small></li><li>凌陽 <small>2401</small></li><li>中華電 <small>2412</small></li><li>美律 <small>2439</small></li><li>飛宏 <small>2457</small></li><li>可成 <small>2474</small></li><li>強茂 <small>2481</small></li><li>瑞軒 <small>2489</small></li><li>宏達電 <small>2498</small></li><li>中工 <small>2515</small></li><li>冠德 <small>2520</small></li><li>興富發 <small>2542</small></li><li>華固 <small>2548</small></li><li>華航 <small>2610</small></li><li>長榮航 <small>2618</small></li><li>台灣高鐵 <small>2633</small></li><li>漢翔 <small>2634</small></li><li>彰銀 <small>2801</small></li><li>臺企銀 <small>2834</small></li><li>華南金 <small>2880</small></li><li>富邦金 <small>2881</small></li><li>國泰金 <small>2882</small></li><li>凱基金 <small>2883</small></li><li>玉山金 <small>2884</small></li><li>元大金 <small>2885</small></li><li>兆豐金 <small>2886</small></li><li>台新新光金 <small>2887</small></li><li>永豐金 <small>2890</small></li><li>中信金 <small>2891</small></li><li>第一金 <small>2892</small></li><li>農林 <small>2913</small></li><li>潤泰全 <small>2915</small></li><li>文曄 <small>3036</small></li><li>台灣大 <small>3045</small></li><li>僑威 <small>3078</small></li><li>璟德 <small>3152</small></li><li>原相 <small>3227</small></li><li>鈊象 <small>3293</small></li><li>新日興 <small>3376</small></li><li>嘉澤 <small>3533</small></li><li>同致 <small>3552</small></li><li>健策 <small>3653</small></li><li>貿聯-KY <small>3665</small></li><li>碩禾 <small>3691</small></li><li>大聯大 <small>3702</small></li><li>富采 <small>3714</small></li><li>中光電投控 <small>3718</small></li><li>晟德 <small>4123</small></li><li>中天 <small>4128</small></li><li>智擎 <small>4162</small></li><li>泰博 <small>4736</small></li><li>合一 <small>4743</small></li><li>遠傳 <small>4904</small></li><li>台半 <small>5425</small></li><li>宣德 <small>5457</small></li><li>長虹 <small>5534</small></li><li>上海商銀 <small>5876</small></li><li>合庫金 <small>5880</small></li><li>寶雅* <small>5904</small></li><li>群益證 <small>6005</small></li><li>新普 <small>6121</small></li><li>嘉聯益 <small>6153</small></li><li>瑞儀 <small>6176</small></li><li>廣明 <small>6188</small></li><li>台表科 <small>6278</small></li><li>胡連 <small>6279</small></li><li>良維 <small>6290</small></li><li>保瑞 <small>6472</small></li><li>台塑化 <small>6505</small></li><li>達發 <small>6526</small></li><li>高端疫苗 <small>6547</small></li><li>台灣虎航 <small>6757</small></li><li>網家 <small>8044</small></li><li>至上 <small>8112</small></li><li>達方 <small>8163</small></li><li>大江 <small>8436</small></li><li>智通* <small>8932</small></li><li>寶成 <small>9904</small></li><li>美利達 <small>9914</small></li><li>百和 <small>9938</small></li><li>宏全 <small>9939</small></li><li>潤泰新 <small>9945</small></li></ul>
+</details>
+<details><summary>規則、回測與限制</summary>
+<p>族群用全部成員中，前 20 個交易日成交額中位數至少 2,000 萬元的股票等權計算，至少要 3 檔。「比大盤」是族群逐日複利的漲幅，減去同一批股票所屬市場（上市或上櫃）全部普通股等權平均的漲幅。這和題材雷達只取成交額前十大代表股不同，所以小型股帶動的題材也會反映出來。</p>
+<p>回測期間 2024/1/24 至 2026/12/29，每天用當時以前的行情重算階段，看族群裡每一檔有期貨的股票，從隔天開盤買進到第 3、10、20 天收盤的漲跌。所有階段隔天開盤買、當天收盤的上漲比例都只有約 41%，開盤追價普遍吃虧。</p>
+<ul><li><strong>主升</strong>（401 個交易日）：3 天上漲 46%、10 天 54%、20 天 58%；20 天中位數 +3.4%；10 天內大跌 10% 以上 15%、大漲 10% 以上 26%。</li><li><strong>起漲</strong>（518 個交易日）：3 天上漲 46%、10 天 52%、20 天 56%；20 天中位數 +1.8%；10 天內大跌 10% 以上 10%、大漲 10% 以上 16%。</li><li><strong>主升後回檔</strong>（644 個交易日）：3 天上漲 48%、10 天 51%、20 天 52%；20 天中位數 +0.8%；10 天內大跌 10% 以上 15%、大漲 10% 以上 20%。</li><li><strong>盤整</strong>（708 個交易日）：3 天上漲 47%、10 天 50%、20 天 50%；20 天中位數 +0.1%；10 天內大跌 10% 以上 9%、大漲 10% 以上 12%。</li><li><strong>走弱</strong>（65 個交易日）：3 天上漲 59%、10 天 49%、20 天 55%；20 天中位數 +2.1%；10 天內大跌 10% 以上 28%、大漲 10% 以上 27%。</li></ul>
+<p>限制：族群名單和期貨標的都是現在的版本，像「低軌衛星」「資安」是紅了之後才成為族群，所以回測會比實際好看。期貨用現股價格代替，沒有計入期貨的價差、保證金與交易成本。主升的效果集中在 2025 年下半年以後，之前沒有效果。</p>
+</details>
+</main>
+<footer><p>本頁由程式每天自動產生，只整理公開的行情，供研究參考，不構成投資建議。期貨有槓桿，可能虧損超過保證金。</p>
+<p>資料來源：證交所、櫃買中心、臺灣期貨交易所。產生時間 2027-01-02 22:00:07（台灣時間）。</p></footer>
+</body></html>
